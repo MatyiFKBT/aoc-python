@@ -26,12 +26,19 @@ class MockAocd(type(sys)):
         warnings.warn(msg)
 
 
-sys.modules["aocd"] = MockAocd("aocd")
+mod = MockAocd("aocd")
+mod.data = ""
+sys.modules["aocd"] = mod
 
 
 def pytest_addoption(parser):
     parser.addoption("--slow", action="store_true", default=0, help="run slow tests")
-    parser.addoption("--part-a-only", action="store_true", default=0, help="don't assert on part b result")
+    parser.addoption(
+        "--part-a-only",
+        action="store_true",
+        default=0,
+        help="don't assert on part b result",
+    )
 
 
 def pytest_configure(config):
@@ -57,7 +64,9 @@ def pytest_collection_modifyitems(config, items):
             if not runslow:
                 item.add_marker(skip_slow)
         if "broken" in item.nodeid:
-            item.add_marker(pytest.mark.skip(reason="the code can't solve this case yet"))
+            item.add_marker(
+                pytest.mark.skip(reason="the code can't solve this case yet")
+            )
         match = yyyy_dd.findall(item.name)
         if match is not None and len(match) == 1:
             [year_day] = match
