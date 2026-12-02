@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# name = "advent-of-code-matyi"
+name = "solutions"
+# name = "2025-11-20-aoc2021"
+dynamic = ["version"]
+description = "matyi's solutions for https://adventofcode.com/"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment :: Puzzle Games",
+]
+requires-python = ">=3.13"
+dependencies = [
+    "advent-of-code-data >= 2.0.0",
+    "anytree >= 2.13.0",
+    "bidict >= 0.23.1",
+    "numpy >= 2.3.0",
+    "parse >= 1.20.0",
+    "scipy >= 1.16.0",
+    "sympy >= 1.14.0",
+    "termcolor >= 3.2.0",
+    "fields >= 5.0.0",
+    "networkx >= 3.0",
+    "marshmallow >= 4.1.0",
+    "regex >= 2025.11.3",
+    "intervaltree >= 3.1.0",
+    "z3-solver >= 4.15.4.0",
+    "browser-cookie3>=0.20.1",
+    "pytest>=9.0.1",
+    "shapely>=2.1.2",
+]
+
+[[project.authors]]
+name = "MatyiFKBT"
+
+[project.license]
+text = "WTFPL"
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+[project.urls]
+Homepage = "https://github.com/matyifkbt/advent-of-code"
+
+[project.scripts]
+aocm = "solutions.cli:run_one"
+s = "solutions.cli:speedhack"
+# _set_docstrings = "aoc_wim.util:set_docstrings"
+aoc-init = "solutions.util:start"
+
+[project.entry-points."adventofcode.user"]
+matyi = "solutions:plugin"
+
+[tool.setuptools]
+packages = ["solutions"]
+
+[tool.setuptools.dynamic]
+version = {attr = "solutions.__version__"}
+
+[tool.pytest.ini_options]
+addopts = "--durations=10 --disable-socket"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.1",
+    "pytest-socket>=0.7.0",
+    "ruff>=0.14.8",
+]
